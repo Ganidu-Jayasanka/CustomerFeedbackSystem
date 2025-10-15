@@ -163,7 +163,6 @@
     <Content Include="Image\UserManagement.gif" />
     <Content Include="LoginPage.aspx" />
     <Content Include="ManageUser.aspx" />
-    <Content Include="MenuPage.aspx" />
     <Content Include="PasswordReset.aspx" />
     <Content Include="Reports.aspx" />
     <Content Include="Settings.aspx" />
@@ -221,13 +220,6 @@
     </Compile>
     <Compile Include="ManageUser.aspx.designer.cs">
       <DependentUpon>ManageUser.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="MenuPage.aspx.cs">
-      <DependentUpon>MenuPage.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="MenuPage.aspx.designer.cs">
-      <DependentUpon>MenuPage.aspx</DependentUpon>
     </Compile>
     <Compile Include="PasswordReset.aspx.cs">
       <DependentUpon>PasswordReset.aspx</DependentUpon>
