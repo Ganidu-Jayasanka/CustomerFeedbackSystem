@@ -125,7 +125,7 @@ h2.text-center:hover {
            <!-- Rating Pie Chart -->
 <div class="col-md-6 mb-3">
     <div class="card shadow p-2" style="height: 300px;"> <!-- fixed height for smaller chart -->
-        <h6 class="text-center mb-2">Rating Distribution</h6>
+        <h6 class="text-center mb-2">Today's Rating Distribution</h6>
         <div style="height: 100%; width: 100%;">
             <canvas id="ratingPieChart"></canvas>
         </div>
@@ -174,7 +174,7 @@ h2.text-center:hover {
                 .then(r => r.json())
                 .then(data => { document.getElementById("reviewCount").textContent = data.d; });
 
-            // Monthly review bar chart
+            // Daily review bar chart for current month
             fetch('Dashboard.aspx/GetMonthlyReviewData', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' }
@@ -182,12 +182,18 @@ h2.text-center:hover {
                 .then(r => r.json())
                 .then(data => {
                     const ctx = document.getElementById("monthlyReviewChart").getContext("2d");
+
+                    // Get month and year label dynamically
+                    const today = new Date();
+                    const monthName = today.toLocaleString('default', { month: 'long' });
+                    const year = today.getFullYear();
+
                     new Chart(ctx, {
                         type: 'bar',
                         data: {
-                            labels: data.d.map(x => x.Month),
+                            labels: data.d.map(x => x.Day),
                             datasets: [{
-                                label: 'Reviews',
+                                label: `${monthName} ${year} Reviews`,
                                 data: data.d.map(x => x.Count),
                                 backgroundColor: 'rgba(54, 162, 235, 0.7)',
                                 borderColor: 'rgba(54, 162, 235, 1)',
@@ -198,8 +204,29 @@ h2.text-center:hover {
                         options: {
                             responsive: true,
                             animation: { duration: 1000 },
-                            plugins: { legend: { display: false } },
-                            scales: { y: { beginAtZero: true } }
+                            plugins: {
+                                legend: { display: true, position: 'top' },
+                                title: {
+                                    display: true,
+                                    text: `Daily Reviews for ${monthName} ${year}`,
+                                    font: { size: 16, weight: 'bold' }
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Day of Month'
+                                    }
+                                },
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: 'No. of Reviews'
+                                    }
+                                }
+                            }
                         }
                     });
                 });
